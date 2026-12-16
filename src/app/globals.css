@@ -20,7 +20,7 @@
   --color-accent-dim: var(--accent-dim);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --font-display: var(--font-display);
+  --font-display: var(--font-sans);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }

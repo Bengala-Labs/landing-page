@@ -4,13 +4,13 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Bengala Voice",
-    short_name: "Bengala AI",
-    description: "Elimina el ruido de fondo y suaviza tu acento en inglés, en tiempo real.",
+    name: "Bengala",
+    short_name: "Bengala",
+    description: "Bengala es un agente de voz con IA que llama y califica a miles de leads en minutos, para que tu equipo se dedique a cerrar ventas.",
     start_url: "/",
     display: "standalone",
-    background_color: "#FAF9F6",
-    theme_color: "#0B0E14",
+    background_color: "#FFFFFF",
+    theme_color: "#14112A",
     icons: [
       {
         src: "/icon-192.png",

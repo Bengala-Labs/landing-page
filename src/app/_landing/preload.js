@@ -1,0 +1,1 @@
+(function(){var d=document.documentElement;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('vi','lock');try{history.scrollRestoration='manual';}catch(e){}window.scrollTo({top:0,left:0,behavior:'instant'});setTimeout(function(){if(!d.classList.contains('go'))d.classList.remove('vi','lock');},8000);}})();

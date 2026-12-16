@@ -1,9 +1,26 @@
+import "../globals.css";
 import Image from "next/image";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Términos y Condiciones | Bengala AI",
+  title: "Términos y Condiciones",
   description: "Términos y Condiciones de Uso de Bengala Labs SRL. Condiciones de acceso, propiedad intelectual y leyes aplicables de la República Dominicana.",
+  alternates: { canonical: "/terminos-y-condiciones" },
+  openGraph: {
+    type: "website",
+    locale: "es_DO",
+    siteName: "Bengala",
+    url: "/terminos-y-condiciones",
+    title: "Términos y Condiciones \\ Bengala",
+    description: "Términos y Condiciones de Uso de Bengala Labs SRL. Condiciones de acceso, propiedad intelectual y leyes aplicables de la República Dominicana.",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "bengala.ai" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Términos y Condiciones \\ Bengala",
+    description: "Términos y Condiciones de Uso de Bengala Labs SRL. Condiciones de acceso, propiedad intelectual y leyes aplicables de la República Dominicana.",
+    images: ["/twitter-image.png"],
+  },
   robots: {
     index: true,
     follow: true,
@@ -231,11 +248,11 @@ export default function TermsAndConditions() {
         <div className="w-full max-w-[1200px] mx-auto px-6 md:px-16 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <a href="/" className="transition-opacity hover:opacity-80">
             <Image
-              src="/logo.svg"
+              src="/logo_light.svg"
               alt="Bengala AI"
               width={110}
-              height={26}
-              className="h-5 w-auto invert brightness-200"
+              height={22}
+              className="h-5 w-auto"
             />
           </a>
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">

@@ -1,107 +1,68 @@
-import type { Metadata } from "next";
-import { Host_Grotesk, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans, Source_Serif_4, Space_Grotesk } from "next/font/google";
 
-const hostGrotesk = Host_Grotesk({
+const bricolage = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
-
-const hostGroteskDisplay = Host_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  display: "swap",
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
+  display: "swap",
+  preload: false,
 });
+
+const inter = Inter({ variable: "--font-txt", subsets: ["latin"], display: "swap" });
+const spaceGrotesk = Space_Grotesk({ variable: "--font-head", subsets: ["latin"], display: "swap" });
+const sourceSerif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"], style: ["normal", "italic"], display: "swap", preload: false });
+
+const title = "Bengala \\ La IA para equipos de ventas";
+const description =
+  "Bengala es un agente de voz con IA que llama y califica a miles de leads en minutos, para que tu equipo se dedique a cerrar ventas.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bengala.ai"),
-  title: {
-    default: "Bengala Voice | Elimina ruido y suaviza tu acento",
-    template: "%s | Bengala"
-  },
-  description: "Bengala Voice elimina el ruido de fondo y suaviza tu acento al hablar inglés. Un producto de Bengala.",
+  title: { default: title, template: "%s \\ Bengala" },
+  description,
   keywords: [
     "Bengala",
-    "Bengala Voice",
-    "Voice",
-    "Eliminación de ruido en tiempo real",
-    "Cancelación de ruido con IA",
-    "Suavizar acento en inglés",
-    "Conversión de acento",
-    "Accent conversion",
-    "AI noise cancellation",
-    "Inglés para centros de contacto",
-    "Productos de inteligencia artificial"
+    "agentes de voz con IA",
+    "calificación de leads",
+    "bancos",
+    "aseguradoras",
+    "telemercadeo",
+    "llamadas salientes",
+    "encuestas telefónicas",
+    "call center República Dominicana",
+    "NPS por teléfono",
+    "cobranza preventiva",
   ],
-  authors: [{ name: "Bengala AI", url: "https://bengala.ai" }],
-  creator: "Bengala AI",
-  publisher: "Bengala AI",
+  authors: [{ name: "Bengala Labs SRL", url: "https://bengala.ai" }],
+  creator: "Bengala Labs SRL",
+  publisher: "Bengala Labs SRL",
   category: "technology",
-  classification: "Artificial Intelligence Software",
-  alternates: {
-    canonical: "https://bengala.ai",
-    languages: {
-      "es": "https://bengala.ai",
-      "es-ES": "https://bengala.ai",
-      "es-MX": "https://bengala.ai",
-      "es-CO": "https://bengala.ai",
-    },
-  },
   openGraph: {
     type: "website",
-    locale: "es_ES",
-    alternateLocale: ["es_MX", "es_CO", "es_AR", "en_US"],
+    locale: "es_DO",
     url: "https://bengala.ai",
-    siteName: "Bengala AI",
-    title: "Bengala Voice | Elimina ruido y suaviza tu acento",
-    description: "Bengala Voice elimina el ruido de fondo y suaviza tu acento al hablar inglés. Un producto de Bengala.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        secureUrl: "https://bengala.ai/og-image.jpg",
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: "Bengala Voice",
-      },
-    ],
+    siteName: "Bengala",
+    title,
+    description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bengala Voice | Elimina ruido y suaviza tu acento",
-    description: "Elimina el ruido de fondo y suaviza tu acento en inglés, en tiempo real.",
-    images: ["/og-image.jpg"],
+    title,
+    description,
     creator: "@bengala_ai",
-  },
-  verification: {
-    google: "google-site-verification-token-placeholder",
-    yandex: "yandex-verification-token-placeholder",
-  },
-  other: {
-    "mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-title": "Bengala AI",
-    "format-detection": "telephone=no",
   },
   robots: {
     index: true,
     follow: true,
-    nocache: false,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   icons: {
     icon: [
@@ -111,24 +72,19 @@ export const metadata: Metadata = {
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     shortcut: "/favicon.ico",
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  other: { "format-detection": "telephone=no" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#14112A",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
-      <body
-        className={`${hostGrotesk.variable} ${hostGroteskDisplay.variable} ${jetbrainsMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="es-DO" suppressHydrationWarning className={[bricolage, jetbrainsMono, inter, spaceGrotesk, sourceSerif].map((f) => f.variable).join(" ")}>
+      <body>{children}</body>
     </html>
   );
 }
