@@ -6,7 +6,7 @@
   /* intro: negro + logo -> aparece el video -> el logo viaja al nav -> al terminar el video funde al color de fondo */
   if(root.classList.contains('vi')){
     var vid=document.querySelector('#vbg video'), stage=document.querySelector('#intro .stage');
-    var started=false, fin=false, unlocked=false, skipped=false, tmr=[];
+    var started=false, fin=false, unlocked=false, tmr=[];
     var later=function(f,ms){ var t=setTimeout(f,ms); tmr.push(t); return t; };
     var unlock=function(){ if(unlocked) return; unlocked=true; root.classList.remove('lock'); };
     var finish=function(){ if(fin) return; fin=true; root.classList.add('fin'); later(function(){ root.classList.add('done'); },1900); };
@@ -35,16 +35,8 @@
     window.addEventListener('scroll',top0,{passive:true});
     window.addEventListener('load',top0);
     window.addEventListener('pageshow',top0);
-    var skip=function(){
-      if(skipped||unlocked) return; skipped=true;
-      tmr.forEach(clearTimeout); started=true; fin=true;
-      root.classList.add('skip','go','vplay','fin'); try{ vid.pause(); }catch(e){}
-      unlock(); setTimeout(function(){ root.classList.add('done'); },80);
-    };
     vid.addEventListener('ended',finish);
     var src=vid.querySelector('source'); if(src) src.addEventListener('error',function(){ later(finish,5200); });
-    window.addEventListener('pointerdown',skip,{passive:true});
-    window.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Enter'||e.key===' ') skip(); });
     go(); /* el primer segundo es solo el logo sobre negro: no hay que esperar al video */
   }
 
