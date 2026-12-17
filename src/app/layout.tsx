@@ -20,13 +20,13 @@ const inter = Inter({ variable: "--font-txt", subsets: ["latin"], display: "swap
 const spaceGrotesk = Space_Grotesk({ variable: "--font-head", subsets: ["latin"], display: "swap" });
 const sourceSerif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"], style: ["normal", "italic"], display: "swap", preload: false });
 
-const title = "Bengala \\ La IA para equipos de ventas";
+const title = "Bengala | La IA para equipos de ventas";
 const description =
   "Bengala es un agente de voz con IA que llama y califica a miles de leads en minutos, para que tu equipo se dedique a cerrar ventas.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bengala.ai"),
-  title: { default: title, template: "%s \\ Bengala" },
+  title: { default: title, template: "%s | Bengala" },
   description,
   keywords: [
     "Bengala",

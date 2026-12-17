@@ -3,13 +3,13 @@
   var root = document.documentElement;
   var intro = document.getElementById('intro');
 
-  /* intro: negro + logo -> aparece el video -> el logo viaja al nav -> al terminar el video funde al color de fondo */
+  /* intro: negro + logo -> aparece el video -> el logo viaja al nav -> al terminar, el último cuadro del video queda de fondo */
   if(root.classList.contains('vi')){
     var vid=document.querySelector('#vbg video'), stage=document.querySelector('#intro .stage');
     var started=false, fin=false, unlocked=false, tmr=[];
     var later=function(f,ms){ var t=setTimeout(f,ms); tmr.push(t); return t; };
     var unlock=function(){ if(unlocked) return; unlocked=true; root.classList.remove('lock'); };
-    var finish=function(){ if(fin) return; fin=true; root.classList.add('fin'); later(function(){ root.classList.add('done'); },1900); };
+    var finish=function(){ if(fin) return; fin=true; if(vid.paused&&!vid.ended) root.classList.add('still'); root.classList.add('fin'); later(function(){ root.classList.add('done'); },1900); };
     var place=function(){
       var nl=document.querySelector('.nav .wrap>a:first-child svg'); if(!nl||!stage) return;
       var sr=stage.getBoundingClientRect(), nr=nl.getBoundingClientRect();
@@ -102,7 +102,9 @@
   }
 
   /* botones magnéticos */
-  var mags=[].slice.call(document.querySelectorAll('[data-mag]'));
+  /* solo con mouse: en táctil el botón no debe seguir al dedo */
+  var canMag=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var mags=canMag?[].slice.call(document.querySelectorAll('[data-mag]')):[];
   mags.forEach(function(m){ m.style.transition='transform .25s ease-out, background .15s, box-shadow .2s, border-color .15s'; });
   function updateMag(){
     mags.forEach(function(m){
